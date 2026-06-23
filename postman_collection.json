@@ -1,0 +1,107 @@
+{
+  "info": {
+    "name": "AstroBharat Chatbot API",
+    "_postman_id": "astrobharat-chatbot-api",
+    "description": "Complete collection for testing all AstroBharat chatbot API endpoints.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:3000", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": { "method": "GET", "url": "{{base_url}}/api/health" }
+        }
+      ]
+    },
+    {
+      "name": "Menu Tree",
+      "item": [
+        { "name": "Root Node", "request": { "method": "GET", "url": "{{base_url}}/api/menu/root" } },
+        { "name": "Price Category Node", "request": { "method": "GET", "url": "{{base_url}}/api/menu/price_category" } },
+        { "name": "Course Category Node", "request": { "method": "GET", "url": "{{base_url}}/api/menu/course_category" } },
+        { "name": "Select Subject Node", "request": { "method": "GET", "url": "{{base_url}}/api/menu/select_subject" } },
+        { "name": "Select Tier Node", "request": { "method": "GET", "url": "{{base_url}}/api/menu/select_tier" } },
+        { "name": "Crash Course List Node", "request": { "method": "GET", "url": "{{base_url}}/api/menu/crash_course_list" } },
+        { "name": "Stairs List Node", "request": { "method": "GET", "url": "{{base_url}}/api/menu/stairs_list" } },
+        { "name": "General Category Node", "request": { "method": "GET", "url": "{{base_url}}/api/menu/general_category" } }
+      ]
+    },
+    {
+      "name": "Courses",
+      "item": [
+        { "name": "Popular Courses (all 13 subjects)", "request": { "method": "GET", "url": "{{base_url}}/api/popular-courses" } },
+        { "name": "Numerology — Diploma", "request": { "method": "GET", "url": "{{base_url}}/api/course/numerology/diploma" } },
+        { "name": "Numerology — Bachelor", "request": { "method": "GET", "url": "{{base_url}}/api/course/numerology/bachelor" } },
+        { "name": "Numerology — Master", "request": { "method": "GET", "url": "{{base_url}}/api/course/numerology/master" } },
+        { "name": "Numerology — Grand Master", "request": { "method": "GET", "url": "{{base_url}}/api/course/numerology/grandmaster" } },
+        { "name": "Numerology — All Tiers Compare", "request": { "method": "GET", "url": "{{base_url}}/api/course/numerology" } },
+        { "name": "Vedic Astrology — Diploma", "request": { "method": "GET", "url": "{{base_url}}/api/course/vedic-astrology/diploma" } },
+        { "name": "KP Astrology — Bachelor", "request": { "method": "GET", "url": "{{base_url}}/api/course/kp-astrology/bachelor" } },
+        { "name": "Vastu Shastra — Master", "request": { "method": "GET", "url": "{{base_url}}/api/course/vastu-shastra/master" } },
+        { "name": "Tarot Reading — Grand Master", "request": { "method": "GET", "url": "{{base_url}}/api/course/tarot-reading/grandmaster" } },
+        { "name": "Palmistry — All Tiers", "request": { "method": "GET", "url": "{{base_url}}/api/course/palmistry" } }
+      ]
+    },
+    {
+      "name": "Crash Courses",
+      "item": [
+        { "name": "List All Crash Courses", "request": { "method": "GET", "url": "{{base_url}}/api/crash-courses" } },
+        { "name": "PLRT Crash Course", "request": { "method": "GET", "url": "{{base_url}}/api/crash-course/past-life-regression-theory-plrt-crash" } },
+        { "name": "Feng Shui Crash Course", "request": { "method": "GET", "url": "{{base_url}}/api/crash-course/feng-shui-crash" } },
+        { "name": "Jaimini Jyotishi Crash Course", "request": { "method": "GET", "url": "{{base_url}}/api/crash-course/jaimini-jyotishi-crash" } }
+      ]
+    },
+    {
+      "name": "6 Stairs",
+      "item": [
+        { "name": "Stairs Summary (price + names)", "request": { "method": "GET", "url": "{{base_url}}/api/stairs/summary" } },
+        { "name": "List All Stairs", "request": { "method": "GET", "url": "{{base_url}}/api/stairs" } },
+        { "name": "Yantra Vidya", "request": { "method": "GET", "url": "{{base_url}}/api/stair/yantra-vidya-stair" } },
+        { "name": "Mantra Vidya", "request": { "method": "GET", "url": "{{base_url}}/api/stair/mantra-vidya-stair" } },
+        { "name": "Tantra Vidya", "request": { "method": "GET", "url": "{{base_url}}/api/stair/tantra-vidya-stair" } },
+        { "name": "Chakra Balancing", "request": { "method": "GET", "url": "{{base_url}}/api/stair/chakra-balancing-stair" } },
+        { "name": "Remedies (Vedic Upaya)", "request": { "method": "GET", "url": "{{base_url}}/api/stair/remedies-vedic-upaya-stair" } },
+        { "name": "PLRT Stair", "request": { "method": "GET", "url": "{{base_url}}/api/stair/past-life-regression-therapy-plrt-stair" } }
+      ]
+    },
+    {
+      "name": "FAQs",
+      "item": [
+        { "name": "All FAQs", "request": { "method": "GET", "url": "{{base_url}}/api/faqs" } },
+        { "name": "Certification FAQ", "request": { "method": "GET", "url": "{{base_url}}/api/faq/certification" } },
+        { "name": "Why Choose Us", "request": { "method": "GET", "url": "{{base_url}}/api/faq/why_choose_us" } },
+        { "name": "Contact Details", "request": { "method": "GET", "url": "{{base_url}}/api/faq/contact_details" } },
+        { "name": "Access After Duration", "request": { "method": "GET", "url": "{{base_url}}/api/faq/access_after_duration" } },
+        { "name": "Facilities", "request": { "method": "GET", "url": "{{base_url}}/api/faq/facilities" } },
+        { "name": "How to Enroll", "request": { "method": "GET", "url": "{{base_url}}/api/faq/how_to_enroll" } },
+        { "name": "Registration Fee", "request": { "method": "GET", "url": "{{base_url}}/api/faq/registration_fee" } }
+      ]
+    },
+    {
+      "name": "Mentors",
+      "item": [
+        { "name": "All Mentors", "request": { "method": "GET", "url": "{{base_url}}/api/mentors" } },
+        { "name": "Mentors — Tarot", "request": { "method": "GET", "url": "{{base_url}}/api/mentors?subject=Tarot" } },
+        { "name": "Mentors — Vastu", "request": { "method": "GET", "url": "{{base_url}}/api/mentors?subject=Vastu" } },
+        { "name": "Mentors — Numerology", "request": { "method": "GET", "url": "{{base_url}}/api/mentors?subject=Numerology" } },
+        { "name": "Mentors — KP Astrology", "request": { "method": "GET", "url": "{{base_url}}/api/mentors?subject=KP" } }
+      ]
+    },
+    {
+      "name": "Institute & Discounts",
+      "item": [
+        { "name": "Full Institute Info", "request": { "method": "GET", "url": "{{base_url}}/api/institute" } },
+        { "name": "Contact Only", "request": { "method": "GET", "url": "{{base_url}}/api/institute/contact" } },
+        { "name": "Placement Info", "request": { "method": "GET", "url": "{{base_url}}/api/institute/placement" } },
+        { "name": "Accreditations", "request": { "method": "GET", "url": "{{base_url}}/api/institute/accreditations" } },
+        { "name": "Stats (students, countries)", "request": { "method": "GET", "url": "{{base_url}}/api/institute/stats" } },
+        { "name": "Combo Discounts", "request": { "method": "GET", "url": "{{base_url}}/api/discounts" } }
+      ]
+    }
+  ]
+}

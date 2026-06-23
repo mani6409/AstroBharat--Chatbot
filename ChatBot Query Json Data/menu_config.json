@@ -1,0 +1,322 @@
+[
+  {
+    "node_id": "root",
+    "buttons": [
+      {
+        "label": "Prices Query",
+        "next_node": "price_category"
+      },
+      {
+        "label": "Courses Query",
+        "next_node": "course_category"
+      },
+      {
+        "label": "General (Certification / Discounts / Placement / Mentors / About)",
+        "next_node": "general_category"
+      }
+    ]
+  },
+  {
+    "node_id": "price_category",
+    "buttons": [
+      {
+        "label": "Subject Course (Crash/Diploma/Bachelor/Master/Grand Master)",
+        "next_node": "select_subject"
+      },
+      {
+        "label": "6 Stair Course Pricing",
+        "action": "get_stairs_summary"
+      },
+      {
+        "label": "Combo / Bundle Discounts",
+        "action": "get_discounts"
+      }
+    ]
+  },
+  {
+    "node_id": "course_category",
+    "buttons": [
+      {
+        "label": "Subject Course (Crash/Diploma/Bachelor/Master/Grand Master)",
+        "next_node": "select_subject"
+      },
+      {
+        "label": "6 Stair Course",
+        "action": "get_stairs_list"
+      },
+      {
+        "label": "Popular Courses (all 13 subjects)",
+        "action": "get_faq",
+        "faq_key": "popular_courses"
+      }
+    ]
+  },
+  {
+    "node_id": "select_subject",
+    "buttons": [
+      {
+        "label": "Numerology (Pythagorean & Chaldean)",
+        "next_node": "select_tier",
+        "subject_key": "numerology"
+      },
+      {
+        "label": "Vedic Astrology (Jyotish)",
+        "next_node": "select_tier",
+        "subject_key": "vedic-astrology"
+      },
+      {
+        "label": "KP Astrology (Krishnamurti Padhdhati)",
+        "next_node": "select_tier",
+        "subject_key": "kp-astrology"
+      },
+      {
+        "label": "Gemstone Science (Ratna Vigyan)",
+        "next_node": "select_tier",
+        "subject_key": "gemstone-science"
+      },
+      {
+        "label": "Vastu Shastra",
+        "next_node": "select_tier",
+        "subject_key": "vastu-shastra"
+      },
+      {
+        "label": "Lal Kitab",
+        "next_node": "select_tier",
+        "subject_key": "lal-kitab"
+      },
+      {
+        "label": "Face Reading (Physiognomy)",
+        "next_node": "select_tier",
+        "subject_key": "face-reading"
+      },
+      {
+        "label": "Reiki Healing",
+        "next_node": "select_tier",
+        "subject_key": "reiki-healing"
+      },
+      {
+        "label": "Tarot Reading",
+        "next_node": "select_tier",
+        "subject_key": "tarot-reading"
+      },
+      {
+        "label": "Nakshatra (Lunar Mansions)",
+        "next_node": "select_tier",
+        "subject_key": "nakshatra"
+      },
+      {
+        "label": "Crystal",
+        "next_node": "select_tier",
+        "subject_key": "crystal"
+      },
+      {
+        "label": "Palmistry (Chirognomy & Chiromancy)",
+        "next_node": "select_tier",
+        "subject_key": "palmistry"
+      },
+      {
+        "label": "Rudraksha",
+        "next_node": "select_tier",
+        "subject_key": "rudraksha"
+      }
+    ]
+  },
+  {
+    "node_id": "select_tier",
+    "buttons": [
+      {
+        "label": "Crash Course",
+        "action": "get_subject_overview_note",
+        "note": "Crash Course has its own separate 16-subject catalog; use crash_course_list node instead."
+      },
+      {
+        "label": "Diploma",
+        "action": "get_course",
+        "tier": "diploma"
+      },
+      {
+        "label": "Bachelor",
+        "action": "get_course",
+        "tier": "bachelor"
+      },
+      {
+        "label": "Master",
+        "action": "get_course",
+        "tier": "master"
+      },
+      {
+        "label": "Grand Master",
+        "action": "get_course",
+        "tier": "grandmaster"
+      }
+    ]
+  },
+  {
+    "node_id": "crash_course_list",
+    "buttons": [
+      {
+        "label": "Past Life Regression Theory (PLRT)",
+        "action": "get_crash_course",
+        "slug": "past-life-regression-theory-plrt-crash"
+      },
+      {
+        "label": "Bhoomi Vastu (Site Energetics) & Prasada Vastu (Architectural Integration )",
+        "action": "get_crash_course",
+        "slug": "bhoomi-vastu-site-energetics-prasada-vastu-architectural-integration-crash"
+      },
+      {
+        "label": "Modern Western Palmistry.",
+        "action": "get_crash_course",
+        "slug": "modern-western-palmistry-crash"
+      },
+      {
+        "label": "Mobile Numerology",
+        "action": "get_crash_course",
+        "slug": "mobile-numerology-crash"
+      },
+      {
+        "label": "(Face Reading) Western Physiognomy (Character Analysis)",
+        "action": "get_crash_course",
+        "slug": "face-reading-western-physiognomy-character-analysis-crash"
+      },
+      {
+        "label": "Financial Astrology (Artha)",
+        "action": "get_crash_course",
+        "slug": "financial-astrology-artha-crash"
+      },
+      {
+        "label": "Lal Kitab Basics",
+        "action": "get_crash_course",
+        "slug": "lal-kitab-basics-crash"
+      },
+      {
+        "label": "Medical Astrology",
+        "action": "get_crash_course",
+        "slug": "medical-astrology-crash"
+      },
+      {
+        "label": "The BNN Intensive: A 14-Day Mastery of Bhrigu Nandi Nadi.",
+        "action": "get_crash_course",
+        "slug": "the-bnn-intensive-a-14-day-mastery-of-bhrigu-nandi-nadi-crash"
+      },
+      {
+        "label": "Modern Career Astrology",
+        "action": "get_crash_course",
+        "slug": "modern-career-astrology-crash"
+      },
+      {
+        "label": "Business Numerology",
+        "action": "get_crash_course",
+        "slug": "business-numerology-crash"
+      },
+      {
+        "label": "Vedic Numerology",
+        "action": "get_crash_course",
+        "slug": "vedic-numerology-crash"
+      },
+      {
+        "label": "Nadi Jyotish",
+        "action": "get_crash_course",
+        "slug": "nadi-jyotish-crash"
+      },
+      {
+        "label": "Healing",
+        "action": "get_crash_course",
+        "slug": "healing-crash"
+      },
+      {
+        "label": "Feng Shui",
+        "action": "get_crash_course",
+        "slug": "feng-shui-crash"
+      },
+      {
+        "label": "Jaimini Jyotishi",
+        "action": "get_crash_course",
+        "slug": "jaimini-jyotishi-crash"
+      }
+    ]
+  },
+  {
+    "node_id": "stairs_list",
+    "buttons": [
+      {
+        "label": "Yantra Vidya",
+        "action": "get_stair",
+        "slug": "yantra-vidya-stair"
+      },
+      {
+        "label": "Mantra Vidya",
+        "action": "get_stair",
+        "slug": "mantra-vidya-stair"
+      },
+      {
+        "label": "Tantra Vidya",
+        "action": "get_stair",
+        "slug": "tantra-vidya-stair"
+      },
+      {
+        "label": "Chakra Balancing",
+        "action": "get_stair",
+        "slug": "chakra-balancing-stair"
+      },
+      {
+        "label": "Remedies (Vedic Upaya)",
+        "action": "get_stair",
+        "slug": "remedies-vedic-upaya-stair"
+      },
+      {
+        "label": "Past Life Regression Therapy (PLRT)",
+        "action": "get_stair",
+        "slug": "past-life-regression-therapy-plrt-stair"
+      }
+    ]
+  },
+  {
+    "node_id": "general_category",
+    "buttons": [
+      {
+        "label": "Is it certified?",
+        "action": "get_faq",
+        "faq_key": "certification"
+      },
+      {
+        "label": "Combo Discounts",
+        "action": "get_discounts"
+      },
+      {
+        "label": "Placement Support",
+        "action": "get_institute_info",
+        "field": "placement"
+      },
+      {
+        "label": "Mentors",
+        "action": "get_mentors"
+      },
+      {
+        "label": "About the Institute",
+        "action": "get_institute_info",
+        "field": "about"
+      },
+      {
+        "label": "Contact Details",
+        "action": "get_faq",
+        "faq_key": "contact_details"
+      },
+      {
+        "label": "Why Choose Us",
+        "action": "get_faq",
+        "faq_key": "why_choose_us"
+      },
+      {
+        "label": "Facilities After Course",
+        "action": "get_faq",
+        "faq_key": "facilities"
+      },
+      {
+        "label": "How to Enroll",
+        "action": "get_faq",
+        "faq_key": "how_to_enroll"
+      }
+    ]
+  }
+]

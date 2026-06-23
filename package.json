@@ -1,0 +1,16 @@
+{
+  "name": "astrobharat-chat-bot",
+  "version": "1.0.0",
+  "description": "MongoDB configuration and data seeding for AstroBharat Chat Bot",
+  "type": "module",
+  "main": "db.js",
+  "scripts": {
+    "seed": "node seed-db.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^16.4.5",
+    "express": "^5.2.1",
+    "mongoose": "^8.4.1"
+  }
+}

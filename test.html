@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AstroBharat Chatbot — API Tester</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #0f0f1a;
+      color: #e2e2f0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 32px 16px;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      margin-bottom: 4px;
+      color: #c9a84c;
+      letter-spacing: 0.5px;
+    }
+
+    p.sub {
+      font-size: 0.85rem;
+      color: #888;
+      margin-bottom: 28px;
+    }
+
+    .layout {
+      display: flex;
+      gap: 20px;
+      width: 100%;
+      max-width: 1100px;
+    }
+
+    /* --- Left panel: controls --- */
+    .controls {
+      width: 320px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card {
+      background: #1a1a2e;
+      border: 1px solid #2e2e4e;
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .card h2 {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #c9a84c;
+      margin-bottom: 12px;
+    }
+
+    select,
+    input {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid #3a3a5c;
+      background: #0f0f1a;
+      color: #e2e2f0;
+      font-size: 0.88rem;
+      margin-bottom: 8px;
+      outline: none;
+    }
+
+    select:focus,
+    input:focus {
+      border-color: #c9a84c;
+    }
+
+    button.btn {
+      width: 100%;
+      padding: 9px;
+      border-radius: 6px;
+      border: none;
+      background: #c9a84c;
+      color: #0f0f1a;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    button.btn:hover {
+      background: #e0bf6a;
+    }
+
+    button.btn.secondary {
+      background: #2e2e4e;
+      color: #c9a84c;
+      border: 1px solid #c9a84c;
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    button.btn.secondary:hover {
+      background: #3a3a5c;
+    }
+
+    /* --- Right panel: output --- */
+    .output-panel {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .url-bar {
+      background: #1a1a2e;
+      border: 1px solid #2e2e4e;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.82rem;
+      color: #888;
+      word-break: break-all;
+    }
+
+    .url-bar span {
+      color: #c9a84c;
+      font-weight: 600;
+    }
+
+    .response-box {
+      background: #1a1a2e;
+      border: 1px solid #2e2e4e;
+      border-radius: 10px;
+      padding: 16px;
+      flex: 1;
+      min-height: 480px;
+      overflow: auto;
+    }
+
+    .response-box pre {
+      font-size: 0.82rem;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: #b0f0b0;
+    }
+
+    .response-box .error {
+      color: #ff7b7b;
+    }
+
+    .response-box .placeholder {
+      color: #555;
+      font-style: italic;
+    }
+
+    .status-bar {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      font-size: 0.78rem;
+    }
+
+    .badge {
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-weight: 700;
+    }
+
+    .badge.ok {
+      background: #1a4a2e;
+      color: #4cff8a;
+    }
+
+    .badge.err {
+      background: #4a1a1a;
+      color: #ff7b7b;
+    }
+
+    .badge.idle {
+      background: #2e2e4e;
+      color: #888;
+    }
+
+    @media (max-width: 700px) {
+      .layout {
+        flex-direction: column;
+      }
+
+      .controls {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>🪐 AstroBharat — API Tester</h1>
+  <p class="sub">Test your chatbot query layer before building the UI</p>
+
+  <div class="layout">
+
+    <!-- Left: Controls -->
+    <div class="controls">
+
+      <div class="card">
+        <h2>Base URL</h2>
+        <input id="baseUrl" value="http://localhost:4000" placeholder="http://localhost:4000" />
+      </div>
+
+      <div class="card">
+        <h2>Menu Tree</h2>
+        <select id="menuNode">
+          <option value="root">root</option>
+          <option value="price_category">price_category</option>
+          <option value="course_category">course_category</option>
+          <option value="select_subject">select_subject</option>
+          <option value="select_tier">select_tier</option>
+          <option value="crash_course_list">crash_course_list</option>
+          <option value="stairs_list">stairs_list</option>
+          <option value="general_category">general_category</option>
+        </select>
+        <button class="btn" onclick="hit('/api/menu/' + val('menuNode'))">Get Menu Node</button>
+      </div>
+
+      <div class="card">
+        <h2>Courses (Diploma → Grand Master)</h2>
+        <select id="subjectKey">
+          <option value="numerology">Numerology</option>
+          <option value="vedic-astrology">Vedic Astrology</option>
+          <option value="kp-astrology">KP Astrology</option>
+          <option value="gemstone-science">Gemstone Science</option>
+          <option value="vastu-shastra">Vastu Shastra</option>
+          <option value="lal-kitab">Lal Kitab</option>
+          <option value="face-reading">Face Reading</option>
+          <option value="reiki-healing">Reiki Healing</option>
+          <option value="tarot-reading">Tarot Reading</option>
+          <option value="nakshatra">Nakshatra</option>
+          <option value="crystal">Crystal / Rudraksha</option>
+          <option value="palmistry">Palmistry</option>
+          <option value="rudraksha">Rudraksha</option>
+        </select>
+        <select id="tier">
+          <option value="diploma">Diploma</option>
+          <option value="bachelor">Bachelor</option>
+          <option value="master">Master</option>
+          <option value="grandmaster">Grand Master</option>
+        </select>
+        <button class="btn" onclick="hit('/api/course/' + val('subjectKey') + '/' + val('tier'))">Get Course</button>
+        <button class="btn secondary" onclick="hit('/api/course/' + val('subjectKey'))">Compare All Tiers</button>
+      </div>
+
+      <div class="card">
+        <h2>Crash Courses</h2>
+        <button class="btn" onclick="hit('/api/crash-courses')">List All</button>
+        <input id="crashSlug" placeholder="e.g. past-life-regression-theory-plrt-crash" style="margin-top:8px" />
+        <button class="btn secondary" onclick="hit('/api/crash-course/' + val('crashSlug'))">Get by Slug</button>
+      </div>
+
+      <div class="card">
+        <h2>6 Stairs</h2>
+        <button class="btn" onclick="hit('/api/stairs/summary')">Summary (price + list)</button>
+        <button class="btn secondary" onclick="hit('/api/stairs')">List All Stairs</button>
+        <input id="stairSlug" placeholder="e.g. yantra-vidya-stair" style="margin-top:8px" />
+        <button class="btn secondary" onclick="hit('/api/stair/' + val('stairSlug'))">Get by Slug</button>
+      </div>
+
+      <div class="card">
+        <h2>FAQs</h2>
+        <select id="faqKey">
+          <option value="certification">certification</option>
+          <option value="placement">placement</option>
+          <option value="why_choose_us">why_choose_us</option>
+          <option value="contact_details">contact_details</option>
+          <option value="combo_discount">combo_discount</option>
+          <option value="facilities">facilities</option>
+          <option value="how_to_enroll">how_to_enroll</option>
+          <option value="registration_fee">registration_fee</option>
+          <option value="access_after_duration">access_after_duration</option>
+        </select>
+        <button class="btn" onclick="hit('/api/faq/' + val('faqKey'))">Get FAQ</button>
+        <button class="btn secondary" onclick="hit('/api/faqs')">Get All FAQs</button>
+      </div>
+
+      <div class="card">
+        <h2>Mentors</h2>
+        <input id="mentorSubject" placeholder="Filter by subject e.g. Tarot" />
+        <button class="btn"
+          onclick="hit('/api/mentors' + (val('mentorSubject') ? '?subject=' + val('mentorSubject') : ''))">Get
+          Mentors</button>
+      </div>
+
+      <div class="card">
+        <h2>Institute & Discounts</h2>
+        <select id="instituteField">
+          <option value="">Full Info</option>
+          <option value="contact">Contact</option>
+          <option value="placement">Placement</option>
+          <option value="accreditations">Accreditations</option>
+          <option value="stats">Stats</option>
+          <option value="facilities_after_course">Facilities</option>
+        </select>
+        <button class="btn" onclick="hit('/api/institute/' + val('instituteField'))">Get Institute Info</button>
+        <button class="btn secondary" onclick="hit('/api/discounts')">Get Discounts</button>
+      </div>
+
+      <div class="card">
+        <h2>Quick Checks</h2>
+        <button class="btn" onclick="hit('/api/health')">Health Check</button>
+        <button class="btn secondary" onclick="hit('/api/popular-courses')">Popular Courses</button>
+      </div>
+
+    </div>
+
+    <!-- Right: Output -->
+    <div class="output-panel">
+      <div class="url-bar" id="urlBar">Hit an endpoint to see the request URL here</div>
+      <div class="status-bar">
+        <span id="statusBadge" class="badge idle">IDLE</span>
+        <span id="statusText" style="color:#888">—</span>
+      </div>
+      <div class="response-box">
+        <pre id="output"><span class="placeholder">Response will appear here…</span></pre>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function val(id) { return document.getElementById(id).value.trim(); }
+
+    async function hit(path) {
+      const base = val('baseUrl').replace(/\/$/, '');
+      const url = base + path;
+
+      document.getElementById('urlBar').innerHTML = `<span>GET</span> ${url}`;
+      document.getElementById('statusBadge').className = 'badge idle';
+      document.getElementById('statusBadge').textContent = '...';
+      document.getElementById('statusText').textContent = 'Fetching…';
+      document.getElementById('output').innerHTML = '<span class="placeholder">Loading…</span>';
+
+      try {
+        const res = await fetch(url);
+        const data = await res.json();
+        const pretty = JSON.stringify(data, null, 2);
+
+        document.getElementById('output').textContent = pretty;
+        document.getElementById('statusBadge').className = res.ok ? 'badge ok' : 'badge err';
+        document.getElementById('statusBadge').textContent = res.status;
+        document.getElementById('statusText').textContent = res.ok ? 'Success' : 'Error';
+      } catch (err) {
+        document.getElementById('output').innerHTML = `<span class="error">Failed to fetch:\n${err.message}\n\nMake sure your server is running and CORS is enabled.</span>`;
+        document.getElementById('statusBadge').className = 'badge err';
+        document.getElementById('statusBadge').textContent = 'ERR';
+        document.getElementById('statusText').textContent = err.message;
+      }
+    }
+  </script>
+</body>
+
+</html>
